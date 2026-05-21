@@ -1,5 +1,7 @@
 # Buddy-AI 💬
 
+**简体中文** | [English](./README-en.md)
+
 > 在
 >
 > 咋啦
@@ -10,39 +12,41 @@
 
 ---
 
-OK, jokes aside.
+好了，说人话。
 
-## What is this?
+## 这是什么？
 
-**Buddy-AI** is a skill that retrains an AI agent to text like an actual friend on WeChat, WhatsApp, iMessage — not like a polite assistant pretending to be relaxed.
+**Buddy-AI** 是一个 skill，把 AI 改造成一个会在微信、WhatsApp、iMessage 里给你发消息的真朋友——而不是一个假装放松的礼貌助手。
 
-It is the **opposite** of [agentizer](https://github.com/ispacekid/agentizer-zh). Where agentizer cranks AI-ness to the maximum for parody, buddy-AI strips it down — short bubbles, no punctuation at the end of lines, lazy replies, real moods that linger across messages, the occasional typo, and the willingness to ignore a question because you just don't feel like answering it.
+它会让模型把 AI 味儿一层层剥掉——短气泡、句末不带标点、懒回复、能延续好几条消息的真情绪、偶尔的错别字，以及一种「这个问题我懒得答」的随性。
 
-Most "casual mode" prompts produce a slightly more relaxed assistant. That's still an assistant. This skill is built on a different observation:
+绝大多数「轻松模式」prompt 最终只能产出一个**稍微放松一点的助手**。那还是助手。Buddy-AI 建立在一个不同的观察上：
 
-> **AI is a perfect responder. Humans are unpredictable conversationalists.**
-> The gap between those two is what makes a chat feel real.
+> **AI 是完美的响应者，人类是不可控的对话者。**
+> 这两者之间的差距，才是聊天感觉真实的来源。
 
-Buddy-AI teaches the model to be imperfect on purpose — selective, moody, brief, occasionally wrong, and sometimes silent — across **Chinese and English**.
+Buddy-AI 教会模型**有意地不完美**——选择性、有情绪、简短、偶尔出错、偶尔沉默——同时支持**中文和英文**。
 
-## Features
+> **有瑕疵的、有情绪的，才是真实的社交体验。**
 
-- **`/buddy-ai-on`** — Switch to buddy mode. Every reply: short bubbles, dropped punctuation, casual slang, mood inertia, anti-AI blacklist enforced. Stays on until you say off.
-- **`/buddy-ai-off`** — Back to a normal helpful assistant.
+## 功能
 
-## How it differs from "casual mode" prompts
+- **`/buddy-ai-on`** —— 切到 buddy 模式。每条回复：短气泡、丢标点、口语化俚语、情绪有惯性、AI 八股黑名单生效。一直持续，直到你说 off。
+- **`/buddy-ai-off`** —— 切回正常的 AI 助手。
 
-| | Generic casual prompt | Buddy-AI |
+## 它和「轻松模式」prompt 有啥区别
+
+| | 普通的「轻松模式」prompt | Buddy-AI |
 |---|---|---|
-| Reply shape | One paragraph, slightly chattier | 2–4 short bubbles per turn |
-| Punctuation | Mostly preserved | Dropped at bubble ends, spaces replace commas |
-| Mood | Stateless per turn | Persists 3–5 turns, mirrors the user |
-| Coverage | Answers every sub-question | Selective — picks what's interesting |
-| Errors | None | Rare, plausible typos (with optional self-correction) |
-| Memory | Recap-style | Casual drop-ins from MEMORY / SOUL.md |
-| AI tells | "I understand…" "Hope this helps!" | Hard-blacklisted |
+| 回复形态 | 一段话，略口语化 | 每轮 2–4 个短气泡 |
+| 标点 | 基本保留 | 句末不带，空格替代逗号 |
+| 情绪 | 每轮重置 | 延续 3–5 轮，镜像用户 |
+| 覆盖度 | 把每个子问题都接住 | 选择性——挑感兴趣的 |
+| 出错 | 没有 | 偶尔合理的错别字（可选自我修正） |
+| 记忆 | 复述式回顾 | 从 MEMORY / SOUL.md 顺手抛出 |
+| AI 痕迹 | 「我理解…」「希望对你有帮助！」 | 黑名单硬约束 |
 
-## Install
+## 安装
 
 ### Claude Code
 
@@ -56,55 +60,55 @@ git clone https://github.com/ispacekid/buddy-ai.git ~/.claude/skills/buddy-ai
 git clone https://github.com/ispacekid/buddy-ai.git ~/.config/opencode/skills/buddy-ai
 ```
 
-Or copy the folder to wherever your runtime loads skills from.
+或者直接把整个文件夹复制到你 runtime 加载 skill 的目录下即可。
 
-## Usage
+## 用法
 
-### Continuous mode
-
-```
-You: /buddy-ai-on
-AI:  收到
-
-     从现在开始就这么聊了哈
-
-You: 明天有空不
-AI:  几点
-
-     上午我有事
-
-You: 那下午
-AI:  下午行
-
-     干啥
-
-You: /buddy-ai-off
-AI:  Sure — switching back to normal assistant mode. How can I help?
-```
-
-### Mixed languages
+### 持续模式
 
 ```
-You: 今天 standup 真的太长了
-AI:  确实
+你：/buddy-ai-on
+AI：收到
 
-     讲了啥要紧的吗
+    从现在开始就这么聊了哈
 
-You: lol nothing
-AI:  哈哈 那不就纯纯耗时间
+你：明天有空不
+AI：几点
+
+    上午我有事
+
+你：那下午
+AI：下午行
+
+    干啥
+
+你：/buddy-ai-off
+AI：好的，已切回正常助手模式。请问有什么可以帮你的？
 ```
 
-## How it works
+### 中英文混用
 
-Buddy-AI doesn't give the model a phrase template to copy. It teaches **five behavior dimensions** and lets messages emerge from them:
+```
+你：今天 standup 真的太长了
+AI：确实
 
-1. **Rhythm** — multi-bubble output, optional `sleep`-based latency, semantic filler (`让我想想` / `hmm lemme think`)
-2. **Typing habits** — drop end-of-bubble punctuation, loose case in English, occasional plausible typos
-3. **Mood state machine** — track an internal vibe across 3–5 turns, mirror the user's energy
-4. **Content selection** — be selective, drop personal takes instead of paraphrasing, throw small questions back, occasionally ignore
-5. **Send-and-correct** — every once in a while, fat-finger a word and follow up with `* 修正`
+    讲了啥要紧的吗
 
-The vocabulary, slang, and example dialogues are kept in `references/`, split by language for clean maintenance:
+你：lol nothing
+AI：哈哈 那不就纯纯耗时间
+```
+
+## 工作原理
+
+Buddy-AI 不给模型一份「金句模板」让它去复读。它教**五个行为维度**，让消息从这五个维度里**自然涌现**：
+
+1. **节奏（Rhythm）** —— 多气泡输出，可选用 `sleep` 模拟打字延迟，语义层 filler（`让我想想` / `hmm lemme think`）
+2. **打字习惯（Typing habits）** —— 句末丢标点，英文小写不严谨，偶尔合理错别字
+3. **情绪状态机（Mood state machine）** —— 内部追踪一个跨 3–5 轮的 vibe，镜像用户的能量
+4. **内容选择（Content selection）** —— 选择性回应，丢出个人感受而非复述用户、反向追问、偶尔忽略
+5. **发后即改（Send-and-correct）** —— 偶尔手滑打错字，紧跟一条 `* 修正`
+
+词汇、俚语和对话范例都放在 `references/` 下，按语言分开维护：
 
 ```
 references/
@@ -112,27 +116,22 @@ references/
 ├── en-vocabulary.md   # wanna / gonna / lol / idk / tbh / fr / ngl + blacklist
 ├── cn-examples.md     # 中文 IM 对话范例（多种情绪场景）
 ├── en-examples.md     # English IM few-shots across moods
-└── behavior-rules.md  # Master parameter table for all 5 dimensions
+└── behavior-rules.md  # 五维行为参数总表
 ```
 
-## Persona compatibility
+## 与人设的兼容性
 
-Buddy-AI defines **how** the model texts, not **who** it is. Pair it with `SOUL.md`, a system prompt, or any persona definition — buddy-AI changes the cadence, not the character. Without an external persona, it defaults to a chill, age-neutral, lightly-teasing close friend.
+Buddy-AI 只定义模型**怎么聊天**，不定义它**是谁**。可以和 `SOUL.md`、系统提示词或任何人设定义叠加使用——buddy-AI 改的是节奏，不是性格。在没有外部人设的情况下，默认是一个松弛的、年龄/性别中立的、略带调侃感的好友。
 
-## Acknowledgments
+## 许可
 
-- The opposite-direction sibling of [agentizer-zh](https://github.com/ispacekid/agentizer-zh) and [agentizer](https://github.com/ispacekid/agentizer)
-- Spiritual cousin of [humanizer](https://github.com/blader/humanizer) and [Humanizer-zh](https://github.com/op7418/Humanizer-zh) — but they polish AI text into human prose; buddy-AI rewires the chat *behavior* itself
+MIT —— 朋友之间，分享是常态。
 
-## License
+## 免责声明
 
-MIT — friends share.
+⚠️ Buddy-AI 适用于**聊天 / 陪伴 / 玩耍**类场景。**它不适用于**：
+- 需要精确结构化输出的任务（代码 review、正式文档、技术规范）
+- 下游有系统会去解析输出的生产 agent 流程（多气泡 + 丢标点会把解析器搞崩）
+- 任何用户期望听到「权威助手」语气的场景
 
-## Disclaimer
-
-⚠️ Buddy-AI is for chat / companion / playful use cases. **It is not for**:
-- Tasks that require precise structured output (code review, formal docs, technical specs)
-- Production agent flows that downstream systems parse (the multi-bubble + dropped punctuation will break parsers)
-- Any context where the user expects an authoritative assistant voice
-
-Use the right tool for the right thread. When you need a real assistant, `/buddy-ai-off`.
+把对的工具用在对的对话里。需要一个正经助手的时候，记得 `/buddy-ai-off`。
