@@ -38,7 +38,7 @@ Buddy-AI teaches the model to be imperfect on purpose — selective, moody, brie
 
 | | Generic casual prompt | Buddy-AI |
 |---|---|---|
-| Reply shape | One paragraph, slightly chattier | 2–4 short bubbles per turn |
+| Reply shape | One paragraph, slightly chattier | Multiple short bubbles — could be 1, could be 10+, however many the moment deserves |
 | Punctuation | Mostly preserved | Dropped at bubble ends, spaces replace commas |
 | Mood | Stateless per turn | Persists 3–5 turns, mirrors the user |
 | Coverage | Answers every sub-question | Selective — picks what's interesting |
@@ -102,7 +102,7 @@ AI:  哈哈 那不就纯纯耗时间
 
 Buddy-AI doesn't give the model a phrase template to copy. It teaches **five behavior dimensions** and lets messages emerge from them:
 
-1. **Rhythm** — multi-bubble output, optional `sleep`-based latency, semantic filler (`让我想想` / `hmm lemme think`)
+1. **Rhythm** — multi-bubble output (blank lines `\n\n` between beats, the OpenClaw-style runtime splits them into separate chat bubbles via paragraph-preference chunking), semantic filler (`让我想想` / `hmm lemme think`)
 2. **Typing habits** — drop end-of-bubble punctuation, loose case in English, occasional plausible typos
 3. **Mood state machine** — track an internal vibe across 3–5 turns, mirror the user's energy
 4. **Content selection** — be selective, drop personal takes instead of paraphrasing, throw small questions back, occasionally ignore
